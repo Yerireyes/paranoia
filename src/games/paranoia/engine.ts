@@ -67,6 +67,27 @@ export function nextTurn(
   return { playerId, queue: rest }
 }
 
+/**
+ * Tira de nombres para la animación de tragamonedas: `length` elementos
+ * al azar que terminan en el ganador, sin dos nombres iguales seguidos.
+ */
+export function buildReelSequence(
+  ids: readonly string[],
+  winnerId: string,
+  length: number,
+  rng: Rng = Math.random,
+): string[] {
+  if (ids.length <= 1 || length <= 1) return [winnerId]
+  const seq: string[] = new Array(length)
+  seq[length - 1] = winnerId
+  // Se construye hacia atrás para garantizar que el penúltimo no sea el ganador
+  for (let i = length - 2; i >= 0; i--) {
+    const options = ids.filter((id) => id !== seq[i + 1])
+    seq[i] = options[Math.floor(rng() * options.length)]
+  }
+  return seq
+}
+
 /* ---------- Mazo de preguntas: sin repetir hasta agotarse ---------- */
 
 export function filterPool(

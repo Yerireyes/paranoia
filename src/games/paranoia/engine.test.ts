@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  buildReelSequence,
   createTurnQueue,
   drawQuestion,
   filterPool,
@@ -80,6 +81,21 @@ describe('turnos', () => {
   it('ignora jugadores que ya no están', () => {
     const turn = nextTurn(['x', 'b'], ['a', 'b', 'c'], null)
     expect(turn.playerId).toBe('b')
+  })
+})
+
+describe('tira de la tragamonedas', () => {
+  it('termina en el ganador, con la longitud pedida y sin repetidos seguidos', () => {
+    for (let seed = 0; seed < 50; seed++) {
+      const seq = buildReelSequence(['a', 'b', 'c'], 'b', 25, seeded(seed))
+      expect(seq).toHaveLength(25)
+      expect(seq.at(-1)).toBe('b')
+      for (let i = 1; i < seq.length; i++) expect(seq[i]).not.toBe(seq[i - 1])
+    }
+  })
+
+  it('con un solo jugador devuelve solo al ganador', () => {
+    expect(buildReelSequence(['a'], 'a', 10)).toEqual(['a'])
   })
 })
 
