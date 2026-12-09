@@ -4,6 +4,7 @@ import { useGameStore } from './store'
 import type { Phase } from './types'
 import { AnnounceScreen } from './screens/AnnounceScreen'
 import { CoinFlipScreen } from './screens/CoinFlipScreen'
+import { CustomQuestionsScreen } from './screens/CustomQuestionsScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { PassDeviceScreen } from './screens/PassDeviceScreen'
 import { PlayersScreen } from './screens/PlayersScreen'
@@ -19,7 +20,7 @@ const SCREENS: Record<Phase, ComponentType> = {
   home: HomeScreen,
   players: PlayersScreen,
   settings: SettingsScreen,
-  customQuestions: HomeScreen,
+  customQuestions: CustomQuestionsScreen,
   pass: PassDeviceScreen,
   question: QuestionScreen,
   announce: AnnounceScreen,
