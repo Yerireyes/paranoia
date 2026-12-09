@@ -14,9 +14,9 @@ describe('banco de preguntas', () => {
     expect(new Set(texts).size).toBe(texts.length)
   })
 
-  it('cada categoría tiene al menos 30 preguntas', () => {
+  it('cada categoría tiene al menos 40 preguntas', () => {
     for (const c of CATEGORIES) {
-      expect(BASE_QUESTIONS.filter((q) => q.category === c).length).toBeGreaterThanOrEqual(30)
+      expect(BASE_QUESTIONS.filter((q) => q.category === c).length).toBeGreaterThanOrEqual(40)
     }
   })
 

@@ -87,6 +87,7 @@ módulo Paranoia. Cada rama se integra en `main` con merge `--no-ff`.
 | `feature/paranoia/0001` | Como grupo, quiero turnos justos y preguntas sin repetir (motor + estado)  |
 | `feature/paranoia/0002` | Como jugador, quiero jugar una partida completa en un solo móvil           |
 | `feature/paranoia/0003` | Como grupo, quiero un banco de preguntas y poder añadir las nuestras       |
+| `feature/paranoia/0004` | Como grupo, quiero categorías en español y preguntas más picantes          |
 
 ## Despliegue
 

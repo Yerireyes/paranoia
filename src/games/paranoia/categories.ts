@@ -5,22 +5,22 @@ export const CATEGORY_META: Record<
   { label: string; description: string; text: string; bg: string; border: string }
 > = {
   fun: {
-    label: 'Fun',
-    description: 'Divertidas y absurdas',
+    label: 'Divertidas',
+    description: 'Para reírse un rato',
     text: 'text-fun',
     bg: 'bg-fun',
     border: 'border-fun',
   },
   mean: {
-    label: 'Mean',
-    description: 'Crueles, para picar al grupo',
+    label: 'Venenosas',
+    description: 'Para sacar los trapitos al sol',
     text: 'text-mean',
     bg: 'bg-mean',
     border: 'border-mean',
   },
   daring: {
-    label: 'Daring',
-    description: 'Atrevidas y comprometidas',
+    label: 'Picantes',
+    description: 'Las que nadie quiere que le toquen',
     text: 'text-daring',
     bg: 'bg-daring',
     border: 'border-daring',
