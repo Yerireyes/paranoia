@@ -1,25 +1,46 @@
-import { useState } from 'react'
+import { AnimatePresence, useReducedMotion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import { Button } from '../../../shared/components/Button'
 import { CATEGORY_META } from '../categories'
+import { ChoiceSeal, SEAL_DELAY_S } from '../components/ChoiceSeal'
 import { GameHeader } from '../components/GameHeader'
 import { HoldToReveal } from '../components/HoldToReveal'
 import { useGameFeedback } from '../hooks'
 import { findQuestion, useGameStore, usePrefsStore } from '../store'
+
+/** Tiempo que se muestra el sello antes de pasar a la siguiente pantalla */
+const SEAL_HOLD_MS = 1600
 
 export function QuestionScreen() {
   const round = useGameStore((s) => s.round)
   const answer = useGameStore((s) => s.answer)
   const players = usePrefsStore((s) => s.players)
   const feedback = useGameFeedback()
+  const reduceMotion = useReducedMotion()
   const [selected, setSelected] = useState<string | null>(null)
   const [seen, setSeen] = useState(false)
+  const [sealing, setSealing] = useState(false)
 
   const question = findQuestion(round?.questionId)
   const candidates = players.filter((p) => p.id !== round?.askerId)
   const selectedName = candidates.find((p) => p.id === selected)?.name
 
+  // Al confirmar: suena el golpe del sello y después se registra la respuesta
+  useEffect(() => {
+    if (!sealing || !selected) return
+    const stamp = setTimeout(() => feedback('stamp'), reduceMotion ? 0 : SEAL_DELAY_S * 1000)
+    const done = setTimeout(() => answer(selected), reduceMotion ? 400 : SEAL_HOLD_MS)
+    return () => {
+      clearTimeout(stamp)
+      clearTimeout(done)
+    }
+  }, [sealing, selected, answer, feedback, reduceMotion])
+
   return (
     <div className="flex flex-1 flex-col">
+      <AnimatePresence>
+        {sealing && selectedName && <ChoiceSeal name={selectedName} />}
+      </AnimatePresence>
       <GameHeader />
 
       <HoldToReveal
@@ -51,7 +72,7 @@ export function QuestionScreen() {
             key={p.id}
             type="button"
             aria-pressed={selected === p.id}
-            disabled={!seen}
+            disabled={!seen || sealing}
             onClick={() => {
               feedback('select')
               setSelected(p.id)
@@ -71,11 +92,11 @@ export function QuestionScreen() {
       <div className="mt-auto pt-8">
         <Button
           block
-          disabled={!selected}
+          disabled={!selected || sealing}
           onClick={() => {
             if (!selected) return
-            feedback('reveal')
-            answer(selected)
+            feedback('select')
+            setSealing(true)
           }}
         >
           {selectedName ? `Elegir a ${selectedName}` : 'Elige a alguien'}
