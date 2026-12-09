@@ -42,6 +42,16 @@ export function HomeScreen() {
         >
           Jugar
         </Button>
+        <Button
+          block
+          variant="secondary"
+          onClick={() => {
+            feedback('tap')
+            goTo('customQuestions')
+          }}
+        >
+          Preguntas propias
+        </Button>
       </div>
     </div>
   )
