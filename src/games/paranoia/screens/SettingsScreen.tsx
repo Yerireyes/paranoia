@@ -18,6 +18,7 @@ export function SettingsScreen() {
   const customQuestions = usePrefsStore((s) => s.customQuestions)
   const toggleCategory = usePrefsStore((s) => s.toggleCategory)
   const setRevealMode = usePrefsStore((s) => s.setRevealMode)
+  const toggleAnnounceAnimation = usePrefsStore((s) => s.toggleAnnounceAnimation)
   const toggleSound = usePrefsStore((s) => s.toggleSound)
   const toggleVibration = usePrefsStore((s) => s.toggleVibration)
   const goTo = useGameStore((s) => s.goTo)
@@ -97,6 +98,12 @@ export function SettingsScreen() {
       </section>
 
       <section className="mt-8 grid gap-2">
+        <Toggle
+          label="Suspense al revelar"
+          description="Desactívalo si el elegido se dice en voz alta"
+          checked={settings.announceAnimation}
+          onChange={toggleAnnounceAnimation}
+        />
         <Toggle label="Sonido" checked={settings.sound} onChange={toggleSound} />
         <Toggle
           label="Vibración"

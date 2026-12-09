@@ -12,14 +12,17 @@ type Stage = 'handoff' | 'scanning' | 'shown'
  * 1. Pide devolver el móvil al grupo (la pregunta ya no está en pantalla).
  * 2. Una luz recorre los nombres hasta detenerse en el elegido.
  * 3. Anuncia a quién se eligió.
+ * Si el ajuste "Suspense al revelar" está desactivado, empieza en el paso 3.
  */
 export function AnnounceScreen() {
   const round = useGameStore((s) => s.round)
   const continueAfterAnnounce = useGameStore((s) => s.continueAfterAnnounce)
   const revealMode = usePrefsStore((s) => s.settings.revealMode)
+  const announceAnimation = usePrefsStore((s) => s.settings.announceAnimation)
   const players = usePrefsStore((s) => s.players)
   const feedback = useGameFeedback()
-  const [stage, setStage] = useState<Stage>('handoff')
+  // Sin suspense (el elegido se dice en voz alta) se va directo al anuncio
+  const [stage, setStage] = useState<Stage>(announceAnimation ? 'handoff' : 'shown')
 
   const asker = findPlayer(round?.askerId)
   const chosen = findPlayer(round?.answerId)
