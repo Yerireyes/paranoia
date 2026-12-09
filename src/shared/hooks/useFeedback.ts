@@ -8,6 +8,7 @@ export type FeedbackKind =
   | 'heads'
   | 'tails'
   | 'reveal'
+  | 'stamp'
 
 interface FeedbackOptions {
   sound: boolean
@@ -33,6 +34,7 @@ const TONES: Record<FeedbackKind, { freqs: number[]; step: number; type: Oscilla
   heads: { freqs: [523, 659, 784, 1046], step: 0.09, type: 'triangle' },
   tails: { freqs: [392, 330, 262], step: 0.12, type: 'sine' },
   reveal: { freqs: [330, 440, 554, 660], step: 0.08, type: 'triangle' },
+  stamp: { freqs: [160, 95], step: 0.09, type: 'triangle' },
 }
 
 const VIBRATIONS: Record<FeedbackKind, number | number[]> = {
@@ -43,6 +45,7 @@ const VIBRATIONS: Record<FeedbackKind, number | number[]> = {
   heads: [60, 40, 120],
   tails: 150,
   reveal: [40, 30, 80],
+  stamp: 70,
 }
 
 /**
