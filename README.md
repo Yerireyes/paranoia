@@ -89,6 +89,7 @@ módulo Paranoia. Cada rama se integra en `main` con merge `--no-ff`.
 | `feature/paranoia/0003` | Como grupo, quiero un banco de preguntas y poder añadir las nuestras       |
 | `feature/paranoia/0004` | Como grupo, quiero categorías en español y preguntas más picantes          |
 | `feature/paranoia/0005` | Como grupo, quiero una portada con intriga, reglas a mano y una tragamonedas al elegir el turno |
+| `feature/paranoia/0006` | Como grupo, quiero suspense cuando el jugador elige a quién nombrar        |
 
 ## Despliegue
 
