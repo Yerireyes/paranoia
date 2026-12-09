@@ -1,3 +1,4 @@
+import { ParanoiaGame } from '../games/paranoia/ParanoiaGame'
 import { Layout } from '../shared/components/Layout'
 
 /**
@@ -7,12 +8,7 @@ import { Layout } from '../shared/components/Layout'
 export default function App() {
   return (
     <Layout>
-      <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <h1 className="font-display text-6xl font-extrabold tracking-tight">
-          Paranoia
-        </h1>
-        <p className="mt-3 text-mute">Próximamente…</p>
-      </div>
+      <ParanoiaGame />
     </Layout>
   )
 }
