@@ -1,0 +1,79 @@
+import { useCallback } from 'react'
+
+export type FeedbackKind = 'tap' | 'select' | 'flip' | 'heads' | 'tails' | 'reveal'
+
+interface FeedbackOptions {
+  sound: boolean
+  vibration: boolean
+}
+
+let audioCtx: AudioContext | null = null
+
+function getAudioContext(): AudioContext | null {
+  if (typeof window === 'undefined' || !('AudioContext' in window)) return null
+  audioCtx ??= new AudioContext()
+  // Los navegadores suspenden el audio hasta la primera interacción
+  if (audioCtx.state === 'suspended') void audioCtx.resume()
+  return audioCtx
+}
+
+/** Notas cortas sintetizadas: no hace falta descargar archivos de audio. */
+const TONES: Record<FeedbackKind, { freqs: number[]; step: number; type: OscillatorType }> = {
+  tap: { freqs: [520], step: 0.05, type: 'sine' },
+  select: { freqs: [440, 660], step: 0.06, type: 'triangle' },
+  flip: { freqs: [300, 380, 460, 540, 620, 700], step: 0.07, type: 'square' },
+  heads: { freqs: [523, 659, 784, 1046], step: 0.09, type: 'triangle' },
+  tails: { freqs: [392, 330, 262], step: 0.12, type: 'sine' },
+  reveal: { freqs: [330, 440, 554, 660], step: 0.08, type: 'triangle' },
+}
+
+const VIBRATIONS: Record<FeedbackKind, number | number[]> = {
+  tap: 10,
+  select: 20,
+  flip: [15, 40, 15, 40, 15],
+  heads: [60, 40, 120],
+  tails: 150,
+  reveal: [40, 30, 80],
+}
+
+function playTone(kind: FeedbackKind) {
+  const ctx = getAudioContext()
+  if (!ctx) return
+  const { freqs, step, type } = TONES[kind]
+  const start = ctx.currentTime
+  freqs.forEach((freq, i) => {
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    const t = start + i * step
+    osc.type = type
+    osc.frequency.setValueAtTime(freq, t)
+    gain.gain.setValueAtTime(0.0001, t)
+    gain.gain.exponentialRampToValueAtTime(0.12, t + 0.01)
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + step * 1.6)
+    osc.connect(gain).connect(ctx.destination)
+    osc.start(t)
+    osc.stop(t + step * 1.7)
+  })
+}
+
+/**
+ * Sonido + vibración. La vibración no existe en iPhone (Safari):
+ * ahí simplemente no hace nada.
+ */
+export function useFeedback({ sound, vibration }: FeedbackOptions) {
+  return useCallback(
+    (kind: FeedbackKind) => {
+      if (sound) {
+        try {
+          playTone(kind)
+        } catch {
+          /* audio no disponible */
+        }
+      }
+      if (vibration && typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+        navigator.vibrate(VIBRATIONS[kind])
+      }
+    },
+    [sound, vibration],
+  )
+}
