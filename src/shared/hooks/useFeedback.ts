@@ -1,6 +1,13 @@
 import { useCallback } from 'react'
 
-export type FeedbackKind = 'tap' | 'select' | 'flip' | 'heads' | 'tails' | 'reveal'
+export type FeedbackKind =
+  | 'tap'
+  | 'tick'
+  | 'select'
+  | 'flip'
+  | 'heads'
+  | 'tails'
+  | 'reveal'
 
 interface FeedbackOptions {
   sound: boolean
@@ -20,6 +27,7 @@ function getAudioContext(): AudioContext | null {
 /** Notas cortas sintetizadas: no hace falta descargar archivos de audio. */
 const TONES: Record<FeedbackKind, { freqs: number[]; step: number; type: OscillatorType }> = {
   tap: { freqs: [520], step: 0.05, type: 'sine' },
+  tick: { freqs: [1200], step: 0.018, type: 'square' },
   select: { freqs: [440, 660], step: 0.06, type: 'triangle' },
   flip: { freqs: [300, 380, 460, 540, 620, 700], step: 0.07, type: 'square' },
   heads: { freqs: [523, 659, 784, 1046], step: 0.09, type: 'triangle' },
@@ -29,11 +37,21 @@ const TONES: Record<FeedbackKind, { freqs: number[]; step: number; type: Oscilla
 
 const VIBRATIONS: Record<FeedbackKind, number | number[]> = {
   tap: 10,
+  tick: 6,
   select: 20,
   flip: [15, 40, 15, 40, 15],
   heads: [60, 40, 120],
   tails: 150,
   reveal: [40, 30, 80],
+}
+
+/**
+ * El navegador bloquea la vibración hasta que el usuario toca la página
+ * (por ejemplo, si se recarga en mitad de una animación).
+ */
+function canVibrate(): boolean {
+  if (typeof navigator === 'undefined' || !('vibrate' in navigator)) return false
+  return navigator.userActivation?.hasBeenActive ?? true
 }
 
 function playTone(kind: FeedbackKind) {
@@ -70,7 +88,7 @@ export function useFeedback({ sound, vibration }: FeedbackOptions) {
           /* audio no disponible */
         }
       }
-      if (vibration && typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      if (canVibrate() && vibration) {
         navigator.vibrate(VIBRATIONS[kind])
       }
     },
