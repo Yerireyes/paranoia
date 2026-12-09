@@ -82,11 +82,11 @@ export function CustomQuestionsScreen() {
       </form>
 
       <h2 className="mt-8 mb-3 text-sm font-semibold tracking-wider text-mute uppercase">
-        Vuestras preguntas ({questions.length})
+        Sus preguntas ({questions.length})
       </h2>
       {questions.length === 0 ? (
         <p className="rounded-2xl border-2 border-dashed border-ink-3 p-6 text-center text-mute">
-          Todavía no habéis añadido ninguna. Las que escribáis aquí saldrán en la
+          Todavía no han añadido ninguna. Las que escriban aquí saldrán en la
           partida si su categoría está activa.
         </p>
       ) : (
