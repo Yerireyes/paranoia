@@ -39,6 +39,7 @@ interface PrefsState {
 
   toggleCategory: (category: Category) => void
   setRevealMode: (mode: RevealMode) => void
+  toggleAnnounceAnimation: () => void
   toggleSound: () => void
   toggleVibration: () => void
 
@@ -49,6 +50,7 @@ interface PrefsState {
 export const DEFAULT_SETTINGS: Settings = {
   categories: ['fun', 'mean', 'daring'],
   revealMode: 'coin',
+  announceAnimation: true,
   sound: true,
   vibration: true,
 }
@@ -82,6 +84,10 @@ export const usePrefsStore = create<PrefsState>()(
         }),
       setRevealMode: (revealMode) =>
         set((s) => ({ settings: { ...s.settings, revealMode } })),
+      toggleAnnounceAnimation: () =>
+        set((s) => ({
+          settings: { ...s.settings, announceAnimation: !s.settings.announceAnimation },
+        })),
       toggleSound: () =>
         set((s) => ({ settings: { ...s.settings, sound: !s.settings.sound } })),
       toggleVibration: () =>
@@ -113,6 +119,16 @@ export const usePrefsStore = create<PrefsState>()(
         settings,
         customQuestions,
       }),
+      // Los ajustes guardados de versiones anteriores no tienen las opciones
+      // nuevas: se completan con los valores por defecto
+      merge: (persisted, current) => {
+        const saved = (persisted ?? {}) as Partial<PrefsState>
+        return {
+          ...current,
+          ...saved,
+          settings: { ...DEFAULT_SETTINGS, ...saved.settings },
+        }
+      },
     },
   ),
 )

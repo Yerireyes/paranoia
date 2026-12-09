@@ -27,6 +27,8 @@ export type CoinSide = 'heads' | 'tails'
 export interface Settings {
   categories: Category[]
   revealMode: RevealMode
+  /** Suspense al revelar al elegido (pantalla de devolver el móvil + luz) */
+  announceAnimation: boolean
   sound: boolean
   vibration: boolean
 }
